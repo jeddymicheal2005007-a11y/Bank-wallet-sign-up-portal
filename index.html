@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bank Wallet WhatsApp Community Signup - Join the financial revolution.">
+    <title>Bank Wallet Community Signup</title>
+    
+    <style>
+        /* =========================================
+           1. CSS RESET & VARIABLES
+           ========================================= */
+        :root {
+            /* Light Theme Variables */
+            --primary-color: #008a47; 
+            --whatsapp-color: #25D366; /* Specific WhatsApp Green */
+            --whatsapp-hover: #1da851;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border-color: #e0e0e0;
+            --input-bg: #f9f9f9;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.1);
+            --radius: 12px;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Variables */
+            --primary-color: #25D366;
+            --whatsapp-color: #25D366;
+            --whatsapp-hover: #128C7E;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --border-color: #333333;
+            --input-bg: #2a2a2a;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            transition: var(--transition);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           2. UTILITIES & ANIMATIONS
+           ========================================= */
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pulse Animation for the CTA Button */
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* =========================================
+           3. HEADER & CONTROLS
+           ========================================= */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 20px;
+        }
+
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bank-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--primary-color);
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+            border-color: var(--primary-color);
+        }
+
+        select.lang-select {
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* =========================================
+           4. MAIN CARD STYLES
+           ========================================= */
+        .main-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        h1, h2, h3 {
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+
+        /* Instructions Accordion */
+        .instruction-box {
+            background: rgba(0, 138, 71, 0.05);
+            border: 1px solid rgba(0, 138, 71, 0.2);
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+        }
+
+        .instruction-toggle {
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 0.9em;
+        }
+
+        .instruction-content {
+            margin-top: 10px;
+            font-size: 0.85em;
+            color: var(--text-main);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .instruction-content.open {
+            max-height: 500px;
+        }
+
+        .instruction-content ul {
+            padding-left: 20px;
+        }
+        
+        .instruction-content li {
+            margin-bottom: 5px;
+        }
+
+        /* =========================================
+           5. FORM STYLING
+           ========================================= */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9em;
+            color: var(--text-main);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 15px; /* Slightly larger clickable area */
+            font-size: 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: var(--card-bg);
+            box-shadow: 0 0 0 4px rgba(0, 138, 71, 0.1);
+        }
+
+        /* Submit Button - PUNCHY STYLE */
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--whatsapp-color); /* WhatsApp Green */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 800; /* Extra Bold */
+            text-transform: uppercase; /* All Caps */
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+            
+            /* Add Pulse Animation */
+            animation: pulse-green 2s infinite;
+        }
+
+        .btn-submit svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .btn-submit:hover {
+            background: var(--whatsapp-hover);
+            transform: translateY(-2px);
+            animation: none; /* Stop pulse on hover */
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           6. THANK YOU PAGE STYLES
+           ========================================= */
+        .thank-you-content {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #e6f9f0;
+            color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+        }
+
+        .important-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+            font-size: 0.9em;
+        }
+        
+        [data-theme="dark"] .important-notice {
+            background: #3a300e;
+            border-color: #584a18;
+            color: #ffeeba;
+        }
+
+        .whatsapp-link {
+            display: block;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: var(--transition);
+        }
+
+        .whatsapp-link:hover {
+            background: #128C7E;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        /* =========================================
+           7. FOOTER & PRIVACY POLICY
+           ========================================= */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 0.8em;
+            margin-top: auto;
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            border-radius: var(--radius);
+            padding: 30px;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .policy-text h4 {
+            margin-top: 15px;
+            color: var(--primary-color);
+        }
+
+        .policy-text p {
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            color: var(--text-muted);
+        }
+
+        /* Loaders */
+        .spinner {
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top: 3px solid white;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="fade-in">
+            <div class="brand-area">
+                <div class="bank-icon">
+                    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M256,32L32,144V480H480V144L256,32Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/>
+                        <rect x="80" y="240" width="352" height="192" rx="32" ry="32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/>
+                        <circle cx="256" cy="336" r="32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/>
+                        <path d="M144,112V240" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/>
+                        <path d="M368,112V240" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/>
+                        <line x1="176" y1="176" x2="336" y2="176" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/>
+                    </svg>
+                </div>
+                <h3 data-i18n="brandName">Bank Wallet</h3>
+            </div>
+            
+            <div class="controls">
+                <select id="langSelect" class="lang-select" aria-label="Select Language">
+                    <option value="en">🇬🇧 English</option>
+                    <option value="ng_yo">🇳🇬 Yoruba</option>
+                    <option value="ng_ha">🇳🇬 Hausa</option>
+                    <option value="ng_ig">🇳🇬 Igbo</option>
+                    <option value="ng_pi">🇳🇬 Pidgin</option>
+                </select>
+
+                <button id="themeToggle" class="icon-btn" aria-label="Toggle Theme">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="main-card fade-in" id="formSection">
+            <h1 data-i18n="heading">Join the Community</h1>
+            <p class="subtitle" data-i18n="subheading">Secure your spot in the future of banking.</p>
+
+            <div class="instruction-box">
+                <div class="instruction-toggle" onclick="toggleInstructions()">
+                    <span data-i18n="instructTitle">📝 How to fill this form</span>
+                    <span id="arrow">▼</span>
+                </div>
+                <div class="instruction-content" id="instructContent">
+                    <ul data-i18n="instructList">
+                        <li>Enter your full legal name.</li>
+                        <li>Input your WhatsApp-enabled phone number.</li>
+                        <li>Select your current state of residence.</li>
+                        <li>Click "Join" and wait for the confirmation.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name" data-i18n="labelName">Full Name</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="name" name="name" required placeholder="e.g. Cherish Doe">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone" data-i18n="labelPhone">WhatsApp Number</label>
+                    <div class="input-wrapper">
+                        <input type="tel" id="phone" name="phone" class="input-phone" placeholder="e.g. 080 1234 5678" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="state" data-i18n="labelState">State of Residence</label>
+                    <select id="state" name="state" required>
+                        <option value="" data-i18n="selectState">Select your state</option>
+                        <option value="Abia">Abia</option>
+                        <option value="Adamawa">Adamawa</option>
+                        <option value="Akwa Ibom">Akwa Ibom</option>
+                        <option value="Anambra">Anambra</option>
+                        <option value="Bauchi">Bauchi</option>
+                        <option value="Bayelsa">Bayelsa</option>
+                        <option value="Benue">Benue</option>
+                        <option value="Borno">Borno</option>
+                        <option value="Cross River">Cross River</option>
+                        <option value="Delta">Delta</option>
+                        <option value="Ebonyi">Ebonyi</option>
+                        <option value="Edo">Edo</option>
+                        <option value="Ekiti">Ekiti</option>
+                        <option value="Enugu">Enugu</option>
+                        <option value="FCT">FCT - Abuja</option>
+                        <option value="Gombe">Gombe</option>
+                        <option value="Imo">Imo</option>
+                        <option value="Jigawa">Jigawa</option>
+                        <option value="Kaduna">Kaduna</option>
+                        <option value="Kano">Kano</option>
+                        <option value="Katsina">Katsina</option>
+                        <option value="Kebbi">Kebbi</option>
+                        <option value="Kogi">Kogi</option>
+                        <option value="Kwara">Kwara</option>
+                        <option value="Lagos">Lagos</option>
+                        <option value="Nasarawa">Nasarawa</option>
+                        <option value="Niger">Niger</option>
+                        <option value="Ogun">Ogun</option>
+                        <option value="Ondo">Ondo</option>
+                        <option value="Osun">Osun</option>
+                        <option value="Oyo">Oyo</option>
+                        <option value="Plateau">Plateau</option>
+                        <option value="Rivers">Rivers</option>
+                        <option value="Sokoto">Sokoto</option>
+                        <option value="Taraba">Taraba</option>
+                        <option value="Yobe">Yobe</option>
+                        <option value="Zamfara">Zamfara</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message" data-i18n="labelMessage">Reason for Joining (Optional)</label>
+                    <textarea id="message" name="message" rows="2"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                    <span data-i18n="btnSubmit">JOIN WHATSAPP COMMUNITY NOW</span>
+                </button>
+                <p style="text-align:center; font-size:0.85em; color:gray; margin-top:8px;">
+Official verified Bank Wallet WhatsApp Community Link ✅
+</p>
+            </form>
+        </div>
+
+        <div class="main-card hidden" id="thankYouSection">
+            <div class="thank-you-content">
+                <div class="success-icon">✓</div>
+                <h2 data-i18n="thanksTitle">Registration Successful!</h2>
+                <p data-i18n="thanksSub">You are now one step closer to the future of banking.</p>
+
+                <div class="important-notice">
+                    <h4 data-i18n="warningTitle">⚠️ IMPORTANT NEXT STEPS</h4>
+                    <p data-i18n="warningText" style="margin-top:5px;">
+                        Once you join the group, please <strong>WAIT patiently</strong> for the official app download link to be posted by the Admins. 
+                        Do not click links from unknown numbers. Keep an eye out for updates!
+                    </p>
+                </div>
+
+                <a href="https://Bankwalletsignup.short.gy/ik19TC" target="_blank" class="whatsapp-link">
+                    <span data-i18n="joinBtn">✅ Join Official Community Group</span>
+                </a>
+                <p style="text-align:center; font-size:0.85em; color:gray; margin-top:8px;">
+Official verified Bank Wallet WhatsApp Community Link ✅
+</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Bank Wallet Agent Network.</p>
+            <p>
+                <a href="#" onclick="openPrivacyModal()" data-i18n="privacyLink">Privacy Policy</a>
+            </p>
+        </footer>
+    </div>
+
+    <div class="modal-overlay" id="privacyModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePrivacyModal()">&times;</span>
+            <h2 data-i18n="privacyTitle">Privacy Policy</h2>
+            <div class="policy-text">
+                <p data-i18n="privacyIntro">Last updated: February 14, 2026</p>
+                
+                <h4 data-i18n="privacyH1">1. Information Collection</h4>
+                <p data-i18n="privacyP1">We collect your name, phone number, and state of residence solely for the purpose of verifying your identity for the Bank Wallet Agent Network. This data is processed securely.</p>
+                
+                <h4 data-i18n="privacyH2">2. Data Usage</h4>
+                <p data-i18n="privacyP2">Your phone number will be used to add you to our community and send critical updates regarding the application launch. We do not sell your data to third parties.</p>
+                
+                <h4 data-i18n="privacyH3">3. Security</h4>
+                <p data-i18n="privacyP3">We implement standard encryption protocols to protect your submission. However, please note that no transmission over the internet is 100% secure.</p>
+                
+                <h4 data-i18n="privacyH4">4. User Rights</h4>
+                <p data-i18n="privacyP4">You have the right to request the deletion of your data at any time by contacting the group administrators.</p>
+            </div>
+            <button onclick="closePrivacyModal()" style="margin-top:20px; padding:10px; background:var(--border-color); color:var(--text-main); border:none; border-radius:5px; cursor:pointer; width:100%;" data-i18n="btnClose">Close</button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================
+           JAVASCRIPT LOGIC
+           ========================================= */
+
+        // 1. DATA DICTIONARIES (TRANSLATIONS)
+        const translations = {
+            en: {
+                brandName: "Bank Wallet",
+                heading: "Join the Community",
+                subheading: "Secure your spot in the future of banking.",
+                instructTitle: "📝 How to fill this form",
+                instructList: "<li>Enter your full legal name.</li><li>Input your phone number.</li><li>Select your current state of residence.</li><li>Click 'Join' and wait for the confirmation.</li>",
+                labelName: "Full Name",
+                labelPhone: "WhatsApp Number",
+                labelState: "State of Residence",
+                selectState: "Select your state",
+                labelMessage: "Reason for Joining (Optional)",
+                btnSubmit: "JOIN WHATSAPP COMMUNITY NOW",
+                thanksTitle: "Registration Successful!",
+                thanksSub: "You are now one step closer to the future of banking.",
+                warningTitle: "⚠️ IMPORTANT NEXT STEPS",
+                warningText: "Once you join the group, please <strong>WAIT patiently</strong> for the official app download link to be posted by the Admins. Do not click links from unknown numbers. Keep an eye out for updates!",
+                joinBtn: "✅ Join Official Community Group",
+                privacyLink: "Privacy Policy",
+                privacyTitle: "Privacy Policy",
+                privacyIntro: "Last updated: February 14, 2026",
+                privacyH1: "1. Information Collection",
+                privacyP1: "We collect your name, phone number, and state of residence solely for the purpose of verifying your identity for the Bank Wallet Agent Network.",
+                privacyH2: "2. Data Usage",
+                privacyP2: "Your phone number will be used to add you to our community and send critical updates regarding the application launch.",
+                privacyH3: "3. Security",
+                privacyP3: "We implement standard encryption protocols to protect your submission.",
+                privacyH4: "4. User Rights",
+                privacyP4: "You have the right to request deletion of your data at any time.",
+                btnClose: "Close"
+            },
+            ng_yo: {
+                brandName: "Bank Wallet",
+                heading: "Darapọ mọ Ẹgbẹ",
+                subheading: "Ṣe aabo aaye rẹ ni ọjọ iwaju ti ile-ifowopamọ.",
+                instructTitle: "📝 Bi o ṣe le fọwọsi fọọmu yii",
+                instructList: "<li>Tẹ orukọ rẹ ni kikun.</li><li>Tẹ nọmba foonu WhatsApp rẹ.</li><li>Yan ipinlẹ ti o ngbe lọwọlọwọ.</li><li>Tẹ 'Join' ki o duro fun idaniloju.</li>",
+                labelName: "Orukọ Kikun",
+                labelPhone: "Nọmba WhatsApp",
+                labelState: "Ipinle ti o ngbe",
+                selectState: "Yan ipinlẹ rẹ",
+                labelMessage: "Idi ti o fi darapọ mọ (Eyi ko ṣe dandan)",
+                btnSubmit: "DARAPỌ MỌ WHATSAPP WA BAYI",
+                thanksTitle: "Iforukọsilẹ Ṣaṣeyọri!",
+                thanksSub: "O ti sunmọ igbesẹ kan si ọjọ iwaju ti ile-ifowopamọ.",
+                warningTitle: "⚠️ IGBESE PATA TI O TELE",
+                warningText: "Ni kete ti o ba darapọ mọ ẹgbẹ naa, jọwọ <strong>DURO pẹlu suuru</strong> fun ọna asopọ igbasilẹ ohun elo osise lati firanṣẹ nipasẹ Awọn alakoso. Maṣe tẹ awọn ọna asopọ lati awọn nọmba aimọ. Ṣọra fun awọn imudojuiwọn!",
+                joinBtn: "✅ Darapọ mọ Ẹgbẹ Agbegbe Osise",
+                privacyLink: "Eto imulo Ipamọ",
+                privacyTitle: "Eto imulo Ipamọ",
+                privacyIntro: "Imudojuiwọn to kẹhin: Oṣu Keji 14, 2026",
+                privacyH1: "1. Gbigba Alaye",
+                privacyP1: "A gba orukọ rẹ, nọmba foonu, ati ipinlẹ ibugbe nikan fun idi ti ijẹrisi idanimọ rẹ fun Nẹtiwọọki Aṣoju Bank Wallet.",
+                privacyH2: "2. Lilo Data",
+                privacyP2: "Nọmba foonu rẹ yoo ṣee lo lati ṣafikun rẹ si agbegbe wa ati firanṣẹ awọn imudojuiwọn pataki nipa ifilọlẹ ohun elo naa.",
+                privacyH3: "3. Aabo",
+                privacyP3: "A nlo awọn ilana aabo boṣewa lati daabobo ifakalẹ rẹ.",
+                privacyH4: "4. Awọn ẹtọ Olumulo",
+                privacyP4: "O ni ẹtọ lati beere piparẹ data rẹ nigbakugba.",
+                btnClose: "Pa"
+            },
+            ng_ha: {
+                brandName: "Bank Wallet",
+                heading: "Shiga Al'umma",
+                subheading: "Amintar da wurin ku a nan gaba na banki.",
+                instructTitle: "📝 Yadda ake cika wannan fom",
+                instructList: "<li>Shigar da cikakken sunan ku.</li><li>Saka lambar wayar ku ta WhatsApp.</li><li>Zaɓi jihar da kuke zaune.</li><li>Danna 'Join' kuma jira tabbaci.</li>",
+                labelName: "Cikakken Suna",
+                labelPhone: "Lambar WhatsApp",
+                labelState: "Jihar da kuke zaune",
+                selectState: "Zaɓi jihar ku",
+                labelMessage: "Dalilin Shiga (Na Zabi)",
+                btnSubmit: "SHIGA KUNGIYAR WHATSAPP YANZU",
+                thanksTitle: "An Yi Rajista Cikin Nasara!",
+                thanksSub: "Yanzu kun matsa mataki ɗaya kusa da makomar banki.",
+                warningTitle: "⚠️ MUHIMMAN MATAKAI NA GABA",
+                warningText: "Da zarar kun shiga ƙungiyar, da fatan za a <strong>JIRA da haƙuri</strong> don hanyar saukar da app na hukuma wanda Admins za su sanya. Kar a danna hanyoyin haɗi daga lambobin da ba a sani ba. Kasance cikin shiri don sabuntawa!",
+                joinBtn: "✅ Shiga Kungiyar Al'umma ta Hukuma",
+                privacyLink: "Manufar Sirri",
+                privacyTitle: "Manufar Sirri",
+                privacyIntro: "An sabunta na ƙarshe: 14 ga Fabrairu, 2026",
+                privacyH1: "1. Tattara Bayanai",
+                privacyP1: "Muna tattara sunan ku, lambar waya, da jihar zama kawai don dalilin tabbatar da ainihin ku ga Wakilin Bank Wallet.",
+                privacyH2: "2. Amfani da Bayanai",
+                privacyP2: "Za a yi amfani da lambar wayar ku don ƙara ku zuwa al'ummarmu da aika muhimman bayanai game da ƙaddamar da app.",
+                privacyH3: "3. Tsaro",
+                privacyP3: "Muna aiwatar da ka'idodin tsaro don kare bayanan da kuka aika.",
+                privacyH4: "4. Haƙƙoƙin Mai Amfani",
+                privacyP4: "Kuna da haƙƙin neman share bayanan ku a kowane lokaci.",
+                btnClose: "Rufe"
+            },
+            ng_ig: {
+                brandName: "Bank Wallet",
+                heading: "Banye n'Otu",
+                subheading: "Chekwaa ọnọdụ gị n'ọdịnihu nke ụlọ akụ.",
+                instructTitle: "📝 Otu esi dejupụta fọm a",
+                instructList: "<li>Tinye aha gị n'uju.</li><li>Tinye nọmba WhatsApp gị.</li><li>Họrọ steeti obibi gị.</li><li>Pịa 'Join' ma chere maka nkwenye.</li>",
+                labelName: "Aha zuru ezu",
+                labelPhone: "Nọmba WhatsApp",
+                labelState: "Steeti Obibi",
+                selectState: "Họrọ steeti gị",
+                labelMessage: "Ihe kpatara ijikọ (Ọ bụ nhọrọ)",
+                btnSubmit: "BANYE N'OTU WHATSAPP UGBU A",
+                thanksTitle: "Ndebanye aha agaala nke ọma!",
+                thanksSub: "Ị nọzi otu nzọụkwụ nso n'ọdịnihu nke ụlọ akụ.",
+                warningTitle: "⚠️ NZỌỤKWỤ ỌZỌ DỊ MKPA",
+                warningText: "Ozugbo ịbanyere n'otu ahụ, biko <strong>CHERE</strong> maka njikọ nbudata ngwa ọrụ gọọmentị nke ndị Admins ga-eziga. Pịa njikọ sitere na nọmba amaghị. Lezienụ anya maka mmelite!",
+                joinBtn: "✅ Banye Otu Ogbako Osise",
+                privacyLink: "Iwu Nzuzo",
+                privacyTitle: "Iwu Nzuzo",
+                privacyIntro: "Emelitere ikpeazụ: Febụwarị 14, 2026",
+                privacyH1: "1. Nchịkọta Ozi",
+                privacyP1: "Anyị na-anakọta aha gị, nọmba ekwentị, na steeti obibi naanị maka ebumnuche iji nyochaa njirimara gị maka Bank Wallet Agent Network.",
+                privacyH2: "2. Ojiji Data",
+                privacyP2: "A ga-eji nọmba ekwentị gị tinye gị n'obodo anyị ma zipu mmelite dị mkpa gbasara mmalite ngwa ahụ.",
+                privacyH3: "3. Nchedo",
+                privacyP3: "Anyị na-etinye ụkpụrụ nchebe iji chekwaa ntinye gị.",
+                privacyH4: "4. Ikike Onye Ọrụ",
+                privacyP4: "Ị nwere ikike ịrịọ ka ehichapụ data gị n'oge ọ bụla.",
+                btnClose: "Mechie"
+            },
+            ng_pi: {
+                brandName: "Bank Wallet",
+                heading: "Join Our Group",
+                subheading: "Secure your space for banking matter.",
+                instructTitle: "📝 How to fill dis form",
+                instructList: "<li>Put your full name.</li><li>Put your WhatsApp phone number.</li><li>Choose the state wey you dey stay.</li><li>Click 'Join' then wait make we confirm am.</li>",
+                labelName: "Full Name",
+                labelPhone: "WhatsApp Number",
+                labelState: "State wey you dey",
+                selectState: "Pick your state",
+                labelMessage: "Why you wan join? (Optional)",
+                btnSubmit: "JOIN WHATSAPP COMMUNITY NOW",
+                thanksTitle: "Registration Don Set!",
+                thanksSub: "You don move one step close to better banking things.",
+                warningTitle: "⚠️ IMPORTANT THING TO DO",
+                warningText: "Once you enter the group, abeg <strong>WAIT small</strong> make Admins post the correct app link. No dey click link anyhow from strange numbers. Shine your eye for updates!",
+                joinBtn: "✅ Join Official Community Group",
+                privacyLink: "Privacy Policy",
+                privacyTitle: "Privacy Policy",
+                privacyIntro: "Last updated: February 14, 2026",
+                privacyH1: "1. Information Collection",
+                privacyP1: "We dey collect your name, phone number, and state just to be sure say na you be you for this Bank Wallet Agent Network.",
+                privacyH2: "2. Data Usage",
+                privacyP2: "Na your phone number we go use put you for group and send you update when app don ready.",
+                privacyH3: "3. Security",
+                privacyP3: "We dey use strong lock to protect wetin you send give us.",
+                privacyH4: "4. User Rights",
+                privacyP4: "You get right to tell us make we delete your data anytime.",
+                btnClose: "Close Am"
+            }
+        };
+
+        // 2. STATE MANAGEMENT & DOM ELEMENTS
+        const langSelect = document.getElementById('langSelect');
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const formSection = document.getElementById('formSection');
+        const thankYouSection = document.getElementById('thankYouSection');
+        const contactForm = document.getElementById('contactForm');
+        const privacyModal = document.getElementById('privacyModal');
+
+        // 3. INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+
+            // Load saved language (default English)
+            const savedLang = localStorage.getItem('lang') || 'en';
+            langSelect.value = savedLang;
+            updateLanguage(savedLang);
+        });
+
+        // 4. THEME LOGIC
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            themeIcon.textContent = theme === 'light' ? '🌙' : '☀️';
+        }
+
+        // 5. LANGUAGE LOGIC
+        langSelect.addEventListener('change', (e) => {
+            const lang = e.target.value;
+            localStorage.setItem('lang', lang);
+            updateLanguage(lang);
+        });
+
+        function updateLanguage(lang) {
+            const data = translations[lang];
+            const elements = document.querySelectorAll('[data-i18n]');
+            
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (data[key]) {
+                    if (key === 'instructList') {
+                        el.innerHTML = data[key];
+                    } else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        // Keep placeholder logic, but updated labels handle the instructions now
+                        // el.placeholder = data[key]; 
+                    } else {
+                        el.innerHTML = data[key];
+                    }
+                }
+            });
+        }
+
+        // 6. ACCORDION LOGIC
+        function toggleInstructions() {
+            const content = document.getElementById('instructContent');
+            const arrow = document.getElementById('arrow');
+            content.classList.toggle('open');
+            arrow.textContent = content.classList.contains('open') ? '▲' : '▼';
+        }
+
+        // 7. MODAL LOGIC
+        function openPrivacyModal() {
+            privacyModal.classList.add('active');
+        }
+
+        function closePrivacyModal() {
+            privacyModal.classList.remove('active');
+        }
+
+        // Close modal when clicking outside content
+        privacyModal.addEventListener('click', (e) => {
+            if (e.target === privacyModal) {
+                closePrivacyModal();
+            }
+        });
+
+        // 8. FORM SUBMISSION LOGIC
+        contactForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const btn = this.querySelector('button[type="submit"]');
+            const btnText = btn.querySelector('span[data-i18n="btnSubmit"]');
+            const btnIcon = btn.querySelector('svg');
+            const originalText = btnText.textContent;
+            
+            // Validation: Ensure phone is just digits (and at least 10 chars)
+            const phoneInput = document.getElementById('phone');
+            const cleanPhone = phoneInput.value.replace(/\D/g, '');
+            
+            if (cleanPhone.length < 10) {
+                alert('Please enter a valid phone number (e.g. 080...)');
+                phoneInput.focus();
+                return;
+            }
+
+            // Loading State
+            btn.disabled = true;
+            btnText.textContent = "Processing...";
+            if(btnIcon) btnIcon.style.display = 'none'; // Hide icon during loading
+            const originalIcon = btn.innerHTML; // Store full HTML to restore later
+            btn.innerHTML = "<div class='spinner'></div>"; // Replace content with spinner
+
+            const formData = new FormData(contactForm);
+
+            try {
+                // Using Formspree as requested
+                const response = await fetch('https://formspree.io/f/xvzbazkl', {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: formData
+                });
+
+                if (response.ok) {
+                    // Success Transition
+                    formSection.classList.add('hidden');
+                    thankYouSection.classList.remove('hidden');
+                    thankYouSection.classList.add('fade-in');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    throw new Error('Formspree returned error');
+                }
+            } catch (error) {
+                alert('Oops! Network error. Please try again.');
+                btn.disabled = false;
+                btn.innerHTML = originalIcon; // Restore icon and text
+            }
+        });
+
+        // 9. INPUT FORMATTING
+        // Logic removed: User wants free text entry for phone, no auto-stripping of '0'
+        
+    </script>
+</body>
+</html>
